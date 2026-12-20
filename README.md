@@ -16,6 +16,12 @@ This project explores the German labour market between 2021 and 2025, combining 
 
 The objective is to support students, graduates and career changers in making informed, data-driven career decisions.
 
+## Project Deliverables
+
+- [Interactive Tableau Dashboards](https://public.tableau.com/app/profile/kiana.mahmoudi/viz/TheGermanLabourMarketintheAgeofAI20212025/LabourMarketOverview)
+- [Final Project Presentation](./presentation/)
+- [Python and SQL Analysis Notebooks](./notebooks/)
+
 ## Research Questions
 
 - How have employment and reported vacancies changed between 2021 and 2025?
@@ -47,11 +53,11 @@ Official German labour market statistics covering 2021–2025.
 - Job seekers
 - Vacancy duration
 
-[Explore the BA occupational statistics](https://statistik.arbeitsagentur.de/DE/Navigation/Statistiken/Interaktive-Statistiken/Berufe-auf-einen-Blick/Berufe-auf-einen-Blick-Anwendung-Nav.html)
+[BA Occupational Statistics](https://statistik.arbeitsagentur.de/DE/Navigation/Statistiken/Interaktive-Statistiken/Berufe-auf-einen-Blick/Berufe-auf-einen-Blick-Anwendung-Nav.html)
 
 ### International Labour Organization (ILO)
 
-Generative AI occupational exposure data, published in 2025 by Gmyrek et al.
+Generative AI occupational exposure data published in 2025 by Gmyrek et al.
 
 [ILO GenAI Exposure Dataset](https://github.com/pgmyrek/2025_GenAI_scores_ISCO08)
 
@@ -63,28 +69,79 @@ Official KldB–ISCO mapping was used to connect German occupational groups with
 
 ## Tools and Technologies
 
-- **Python:** Data cleaning, transformation and analysis
-- **Pandas and NumPy:** Data manipulation and calculations
-- **Matplotlib and Seaborn:** Exploratory data visualisation
-- **Google Colab:** Notebook development
-- **Tableau Public:** Interactive dashboards
-- **GitHub:** Project documentation and version control
+| Technology | Purpose |
+|---|---|
+| Python | Data cleaning, transformation and analysis |
+| Pandas | Data manipulation and integration |
+| NumPy | Numerical calculations |
+| Matplotlib | Data visualisation |
+| Seaborn | Statistical visualisation |
+| SQL | Database queries and analytical validation |
+| SQLite | Relational database management |
+| Google Colab | Notebook development |
+| Tableau Public | Interactive dashboards |
+| GitHub | Documentation and version control |
 
 ## Methodology
 
 1. Data collection from official sources
-2. Data cleaning and quality validation
-3. Occupational classification mapping
-4. Data integration
-5. Feature engineering
-6. Exploratory data analysis
-7. Pearson and Spearman correlation analysis
-8. Career comparison
-9. Interactive dashboard development
+2. Data inspection and quality validation
+3. Data cleaning and transformation
+4. Occupational classification mapping
+5. Data integration
+6. Feature engineering
+7. Exploratory data analysis
+8. Pearson and Spearman correlation analysis
+9. SQL analysis and cross-validation
+10. Career comparison
+11. Interactive dashboard development
 
-The final integrated labour market dataset contains 25 observations across five occupational groups and five years.
+The final integrated dataset contains 25 observations across five occupational groups and five years.
 
 High AI exposure is defined as the percentage of distinct mapped ISCO occupations classified in ILO exposure gradients 3 and 4, with equal weighting.
+
+## Repository Structure
+
+```text
+german-labour-market-ai/
+│
+├── notebooks/
+│   ├── 01_data_inspection.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_exploratory_data_analysis.ipynb
+│   └── 04_sql_analysis.ipynb
+│
+├── presentation/
+│   └── Final presentation PDF
+│
+├── .gitignore
+└── README.md
+```
+
+## How to Run the Project
+
+1. Clone or download this repository.
+2. Open the notebooks in Google Colab or Jupyter Notebook.
+3. Obtain the required datasets from the official sources listed above.
+4. Configure the dataset paths for your environment.
+5. Install the required Python libraries.
+6. Run the notebooks in numerical order.
+
+### Required Python Libraries
+
+```bash
+pip install pandas numpy matplotlib seaborn openpyxl
+```
+
+SQLite is available through Python's built-in `sqlite3` module.
+
+### Data Availability
+
+The original datasets and exported analytical files are not included in this public repository pending confirmation of redistribution permissions.
+
+The notebooks were developed using Google Colab and Google Drive. Local execution requires adapting the file paths and recreating the original data folder structure.
+
+The published notebooks have not been independently rerun in a fresh environment.
 
 ## Key Findings
 
@@ -98,7 +155,7 @@ High AI exposure is defined as the percentage of distinct mapped ISCO occupation
 | Advertising and Marketing | €5,030 | 1,391 | 71.43% |
 | Nursing and Healthcare | €4,521 | 283 | 0.00% |
 
-*Vacancies exclude temporary agency work in the competition indicator.
+*Vacancies exclude temporary agency work in the competition indicator. Salaries are gross monthly medians.
 
 ### Employment and Vacancies
 
@@ -121,6 +178,19 @@ The exploratory Pearson correlation between high AI exposure share and job marke
 This positive association is based on five occupational groups and does not establish causation.
 
 AI exposure should not be interpreted as the probability of job loss.
+
+## SQL Analysis
+
+SQLite and SQL were used to complement the Python analysis.
+
+The SQL analysis includes:
+
+- Occupational group comparisons
+- Historical growth calculations
+- Career indicator rankings
+- Cross-validation of Python results
+
+The Python and SQL historical growth calculations matched within rounding tolerance across all five occupational groups.
 
 ## Interactive Tableau Dashboards
 
@@ -147,7 +217,7 @@ Three interactive dashboards were developed to make the analytical findings acce
 - Interactive career indicators
 - Key career insights
 
-### [View the Interactive Tableau Dashboards](https://public.tableau.com/app/profile/kiana.mahmoudi/viz/TheGermanLabourMarketintheAgeofAI20212025/LabourMarketOverview)
+### [Explore the Live Tableau Dashboards](https://public.tableau.com/app/profile/kiana.mahmoudi/viz/TheGermanLabourMarketintheAgeofAI20212025/LabourMarketOverview)
 
 ## Limitations
 
@@ -168,6 +238,8 @@ Three interactive dashboards were developed to make the analytical findings acce
 ## Conclusion
 
 Higher salaries do not necessarily mean better job opportunities, and employment growth does not always mean increasing vacancies.
+
+AI exposure varies considerably across occupational groups and does not necessarily mean job loss.
 
 Career decisions should consider salary, job opportunities, competition and AI exposure together.
 
